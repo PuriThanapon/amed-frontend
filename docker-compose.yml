@@ -1,0 +1,14 @@
+services:
+  frontend-web:
+    build: .
+    container_name: frontend-web
+    restart: always
+    # ไม่ต้องมี ports: เพราะเราจะให้คนเข้าผ่าน Nginx (Port 80)
+    expose:
+      - "3000"
+    networks:
+      - global-proxy-net
+
+networks:
+  global-proxy-net:
+    external: true
